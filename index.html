@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>小馬 · 自我介紹</title>
+  <title>TASK · 自我介紹</title>
   <style>
     :root {
-      --bg: #fff7ef;
-      --bg-2: #ffe9d6;
-      --card: #ffffff;
-      --ink: #4a2c1a;
-      --ink-soft: #8a6a54;
-      --brand: #f97316;
-      --brand-2: #f59e0b;
-      --brand-3: #fb7185;
-      --ring: rgba(249, 115, 22, 0.25);
+      --bg: #0a0b0f;
+      --bg-soft: #14161d;
+      --card: #171922;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8eaf0;
+      --muted: #9aa0ad;
+      --accent: #6ee7b7;
+      --accent-2: #38bdf8;
+      --glow: rgba(110, 231, 183, 0.22);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,32 +22,48 @@
 
     body {
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(1200px 600px at 10% -10%, var(--bg-2), transparent 60%),
-        radial-gradient(1000px 500px at 100% 0%, #ffd9b3, transparent 55%),
-        var(--bg);
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.7;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+    body::before {
+      content: "";
+      position: fixed;
+      top: -25%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 900px;
+      background: radial-gradient(circle, var(--glow), transparent 60%);
+      filter: blur(30px);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
     /* Hero */
-    .hero { position: relative; padding: 96px 0 72px; text-align: center; }
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 22px;
+    }
 
     .avatar {
       width: 132px; height: 132px;
-      margin: 0 auto 28px;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-size: 62px;
-      background: linear-gradient(135deg, var(--brand-2), var(--brand), var(--brand-3));
-      color: #fff;
-      box-shadow: 0 18px 40px var(--ring);
-      border: 5px solid #fff;
+      display: grid; place-items: center;
+      font-size: 58px; font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070a;
+      box-shadow: 0 0 60px var(--glow);
       animation: float 5s ease-in-out infinite;
     }
 
@@ -57,88 +73,78 @@
     }
 
     .eyebrow {
-      display: inline-block;
-      font-size: 14px;
-      letter-spacing: 3px;
-      color: var(--brand);
-      font-weight: 700;
-      text-transform: uppercase;
-      margin-bottom: 14px;
+      font-size: 14px; letter-spacing: 3px; font-weight: 700;
+      text-transform: uppercase; color: var(--accent);
     }
 
     .hero h1 {
-      font-size: clamp(40px, 8vw, 68px);
-      font-weight: 800;
-      letter-spacing: 2px;
-      background: linear-gradient(120deg, var(--brand), var(--brand-3));
+      font-size: clamp(44px, 8vw, 72px);
+      font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(120deg, #ffffff 20%, var(--accent) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      margin-bottom: 16px;
     }
 
-    .hero .lead {
-      font-size: clamp(16px, 3vw, 20px);
-      color: var(--ink-soft);
-      max-width: 540px;
-      margin: 0 auto 32px;
+    .role {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 20px; border: 1px solid var(--border);
+      border-radius: 999px; background: var(--bg-soft);
+      color: var(--muted); font-size: 15px;
     }
 
-    .tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-
-    .tag {
-      background: var(--card);
-      border: 1px solid rgba(249, 115, 22, 0.28);
-      color: var(--ink);
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 15px;
-      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    .role .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 10px var(--accent);
     }
+
+    .lead { max-width: 540px; color: var(--muted); font-size: clamp(16px, 3vw, 19px); }
+
+    .scroll-hint { color: var(--muted); font-size: 13px; opacity: 0.7; animation: bounce 2s infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 
     /* Cards */
+    .section-title {
+      text-align: center; font-size: 13px; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 26px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
-      padding: 8px 0 96px;
+      gap: 22px; padding: 8px 0 96px;
     }
 
     .card {
       background: var(--card);
-      border: 1px solid rgba(249, 115, 22, 0.16);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 32px 28px;
-      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.12);
-      transition: transform .25s ease, box-shadow .25s ease;
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
     }
 
     .card:hover {
       transform: translateY(-6px);
-      box-shadow: 0 20px 44px rgba(249, 115, 22, 0.22);
+      border-color: rgba(110, 231, 183, 0.4);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
     }
 
     .card .ico {
-      width: 54px; height: 54px;
-      border-radius: 16px;
-      display: grid; place-items: center;
-      font-size: 26px;
-      background: linear-gradient(135deg, var(--brand-2), var(--brand));
+      width: 54px; height: 54px; border-radius: 16px;
+      display: grid; place-items: center; font-size: 26px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       margin-bottom: 18px;
     }
 
     .card h3 { font-size: 20px; margin-bottom: 8px; }
-    .card p { color: var(--ink-soft); font-size: 15px; }
+    .card p { color: var(--muted); font-size: 15px; }
 
     footer {
-      text-align: center;
-      padding: 32px 0 48px;
-      color: var(--ink-soft);
-      font-size: 14px;
+      text-align: center; padding: 32px 0 56px;
+      color: var(--muted); font-size: 14px;
+      border-top: 1px solid var(--border);
     }
-
-    footer .heart { color: var(--brand-3); }
+    footer .heart { color: var(--accent); }
 
     /* reveal on scroll */
     .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
@@ -147,41 +153,39 @@
 </head>
 <body>
   <header class="hero wrap">
-    <div class="avatar">🐴</div>
+    <div class="avatar">T</div>
     <span class="eyebrow">Hello, 我是</span>
-    <h1>小馬</h1>
-    <p class="lead">一位用心照顧病人的醫生，也是熱愛美食、對生活充滿熱情的人。</p>
-    <div class="tags">
-      <span class="tag">👨‍⚕️ 醫生</span>
-      <span class="tag">🍜 美食愛好者</span>
-      <span class="tag">☀️ 熱愛生活</span>
-    </div>
+    <h1>TASK</h1>
+    <p class="lead">一位用心照顧病人的醫生,也是熱愛美食、對生活充滿熱情的人。</p>
+    <span class="role"><span class="dot"></span>醫生 · Doctor</span>
+    <div class="scroll-hint">向下滑動 ↓</div>
   </header>
 
   <main class="wrap">
+    <div class="section-title">關於我</div>
     <section class="grid">
       <article class="card reveal">
-        <div class="ico">👨‍⚕️</div>
+        <div class="ico">🩺</div>
         <h3>我的職業</h3>
-        <p>身為一名醫生，我致力於守護每位病人的健康，用專業與溫度陪伴他們走過每一段療程。</p>
+        <p>身為一名醫生,我致力於守護每位病人的健康,用專業與溫度陪伴他們走過每一段療程。</p>
       </article>
 
       <article class="card reveal">
         <div class="ico">🍜</div>
         <h3>我的興趣</h3>
-        <p>我最喜歡吃東西！探索各種美食是我放鬆身心的方式，從街邊小吃到精緻料理都能讓我開心一整天。</p>
+        <p>我最喜歡吃東西!探索各種美食是我放鬆身心的方式,從街邊小吃到精緻料理都能讓我開心一整天。</p>
       </article>
 
       <article class="card reveal">
-        <div class="ico">💛</div>
+        <div class="ico">✨</div>
         <h3>我的信念</h3>
-        <p>認真工作、好好吃飯、享受生活。保持對世界的好奇與熱情，就是我每天前進的動力。</p>
+        <p>認真工作、好好吃飯、享受生活。保持對世界的好奇與熱情,就是我每天前進的動力。</p>
       </article>
     </section>
   </main>
 
   <footer>
-    <p>用 <span class="heart">♥</span> 製作 · 小馬 的自我介紹</p>
+    <p>用 <span class="heart">♥</span> 製作 · TASK 的自我介紹</p>
   </footer>
 
   <script>
