@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小馬 · 自我介紹</title>
+  <style>
+    :root {
+      --bg: #fff7ef;
+      --bg-2: #ffe9d6;
+      --card: #ffffff;
+      --ink: #4a2c1a;
+      --ink-soft: #8a6a54;
+      --brand: #f97316;
+      --brand-2: #f59e0b;
+      --brand-3: #fb7185;
+      --ring: rgba(249, 115, 22, 0.25);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, var(--bg-2), transparent 60%),
+        radial-gradient(1000px 500px at 100% 0%, #ffd9b3, transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+    /* Hero */
+    .hero { position: relative; padding: 96px 0 72px; text-align: center; }
+
+    .avatar {
+      width: 132px; height: 132px;
+      margin: 0 auto 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 62px;
+      background: linear-gradient(135deg, var(--brand-2), var(--brand), var(--brand-3));
+      color: #fff;
+      box-shadow: 0 18px 40px var(--ring);
+      border: 5px solid #fff;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: var(--brand);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 8vw, 68px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(120deg, var(--brand), var(--brand-3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero .lead {
+      font-size: clamp(16px, 3vw, 20px);
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 auto 32px;
+    }
+
+    .tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .tag {
+      background: var(--card);
+      border: 1px solid rgba(249, 115, 22, 0.28);
+      color: var(--ink);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.12);
+    }
+
+    /* Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      padding: 8px 0 96px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(249, 115, 22, 0.16);
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 30px rgba(249, 115, 22, 0.12);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(249, 115, 22, 0.22);
+    }
+
+    .card .ico {
+      width: 54px; height: 54px;
+      border-radius: 16px;
+      display: grid; place-items: center;
+      font-size: 26px;
+      background: linear-gradient(135deg, var(--brand-2), var(--brand));
+      margin-bottom: 18px;
+    }
+
+    .card h3 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: var(--ink-soft); font-size: 15px; }
+
+    footer {
+      text-align: center;
+      padding: 32px 0 48px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    footer .heart { color: var(--brand-3); }
+
+    /* reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(24px); transition: all .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <div class="avatar">🐴</div>
+    <span class="eyebrow">Hello, 我是</span>
+    <h1>小馬</h1>
+    <p class="lead">一位用心照顧病人的醫生，也是熱愛美食、對生活充滿熱情的人。</p>
+    <div class="tags">
+      <span class="tag">👨‍⚕️ 醫生</span>
+      <span class="tag">🍜 美食愛好者</span>
+      <span class="tag">☀️ 熱愛生活</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <article class="card reveal">
+        <div class="ico">👨‍⚕️</div>
+        <h3>我的職業</h3>
+        <p>身為一名醫生，我致力於守護每位病人的健康，用專業與溫度陪伴他們走過每一段療程。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico">🍜</div>
+        <h3>我的興趣</h3>
+        <p>我最喜歡吃東西！探索各種美食是我放鬆身心的方式，從街邊小吃到精緻料理都能讓我開心一整天。</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="ico">💛</div>
+        <h3>我的信念</h3>
+        <p>認真工作、好好吃飯、享受生活。保持對世界的好奇與熱情，就是我每天前進的動力。</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>用 <span class="heart">♥</span> 製作 · 小馬 的自我介紹</p>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('show'), i * 120);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
